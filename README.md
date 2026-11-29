@@ -15,7 +15,7 @@ npm.cmd run preview
 - 站点名称、简介和个人链接在 `src/lib/site.ts`，正式站点地址在 `astro.config.mjs`。
 - 文章放在 `src/content/blog/`。配色默认值在 `src/lib/palette.ts`，配色样式在 `public/css/style.css`。
 - `npm.cmd run build` 输出静态站点到 `dist/`，同时生成全文搜索索引。开发预览在首次构建后也能读取索引。
-- 通过 `npm.cmd run preview` 检查 `dist/` 中的新站。GitHub Pages 的发布步骤另行执行。
+- 通过 `npm.cmd run preview` 检查 `dist/` 中的新站。推送到 `main` 后，GitHub Actions 会重新检查和构建源码，并将 `dist/` 发布到 GitHub Pages。
 
 ## 站点导航
 
