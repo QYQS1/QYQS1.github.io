@@ -1,0 +1,141 @@
+---
+import Layout from '../components/Layout.astro';
+import TypedLede from '../components/TypedLede.astro';
+import SkillsMarquee from '../components/SkillsMarquee.astro';
+import { GITHUB_URL, SITE_DESCRIPTION, SITE_NAME } from '../lib/site';
+---
+
+<Layout
+  title={`关于 — ${SITE_NAME}`}
+  description={SITE_DESCRIPTION}
+  canonicalPath="/about/"
+>
+  <main class="content-shell" data-pagefind-body>
+    <div class="page-hero">
+      <h1 class="visually-hidden">关于 {SITE_NAME}</h1>
+      <TypedLede text={SITE_DESCRIPTION} />
+    </div>
+
+    <div class="section" style="max-width: var(--max);">
+      <div class="about-grid">
+        <div class="about-me">
+          <div class="about-card">
+            <h3>关于本站</h3>
+            <div class="about-prose">
+              <p>这里是 QYQS 的安全研究笔记。文章会保留分析过程、关键证据与结论，便于回顾。</p>
+            </div>
+          </div>
+        </div>
+
+        <aside>
+          <div class="sidebar-card">
+            <h3>站点链接</h3>
+            <div class="edu-entry">
+              <p class="edu-degree">GitHub</p>
+              <p class="edu-school"><a href={GITHUB_URL} target="_blank" rel="noopener" style="color: var(--accent);">QYQS1</a></p>
+            </div>
+            <div class="edu-entry">
+              <p class="edu-degree">RSS</p>
+              <p class="edu-school"><a href="/rss.xml" style="color: var(--accent);">订阅文章</a></p>
+            </div>
+            <div class="edu-entry">
+              <p class="edu-degree"><a href="/links/">友情链接</a></p>
+            </div>
+            <div class="edu-entry">
+              <p class="edu-degree"><a href="/game/">游戏中心</a></p>
+            </div>
+
+          </div>
+        </aside>
+      </div>
+    </div>
+
+    <SkillsMarquee />
+  </main>
+</Layout>
+
+<style is:global>
+  .about-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(280px, 0.4fr);
+    gap: 4rem;
+    align-items: start;
+  }
+
+  /* About card mirrors the sidebar card. */
+  .about-card {
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    background: var(--bg-elevated);
+    padding: 1.5rem;
+  }
+
+  .about-card h3 {
+    margin: 0 0 1rem;
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: var(--muted);
+  }
+
+  .about-prose p {
+    margin: 0 0 1.2rem;
+    max-width: 62ch;
+    color: color-mix(in srgb, var(--ink) 82%, var(--muted));
+    font-size: 1rem;
+    line-height: 1.75;
+  }
+
+  .about-prose p:last-child {
+    margin-bottom: 0;
+  }
+
+  .sidebar-card {
+    position: sticky;
+    top: 6rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    background: var(--bg-elevated);
+    padding: 1.5rem;
+  }
+
+  .sidebar-card h3 {
+    margin: 0 0 1rem;
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: var(--muted);
+  }
+
+  .edu-entry {
+    margin-bottom: 1rem;
+  }
+
+  .edu-entry:last-child { margin-bottom: 0; }
+
+  .edu-degree {
+    font-weight: 700;
+    font-size: 0.88rem;
+    color: var(--ink);
+  }
+
+  .edu-school {
+    margin: 0.15rem 0 0;
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    color: var(--muted);
+  }
+
+  @media (max-width: 860px) {
+    .about-grid {
+      display: block;
+    }
+
+    .sidebar-card {
+      position: static;
+      margin-top: 3rem;
+    }
+  }
+</style>

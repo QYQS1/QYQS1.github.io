@@ -1,0 +1,24 @@
+---
+import Layout from '../components/Layout.astro';
+import { SITE_NAME } from '../lib/site';
+
+const games = [
+  { name: '贪吃蛇', slug: 'snake' },
+  { name: '俄罗斯方块', slug: 'tetris' },
+  { name: '扫雷', slug: 'minesweeper' },
+  { name: '2048', slug: '2048' },
+];
+---
+
+<Layout title={`游戏中心 — ${SITE_NAME}`} description="旧博客的休闲小游戏。" canonicalPath="/game/">
+  <main class="content-shell">
+    <section class="page-hero">
+      <h1>游戏中心</h1>
+    </section>
+    <ul class="section">
+      {games.map(({ name, slug }) => (
+        <li><a href={`/games/${slug}/`}>{name}</a></li>
+      ))}
+    </ul>
+  </main>
+</Layout>

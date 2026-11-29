@@ -1,0 +1,40 @@
+---
+import { getCollection } from 'astro:content';
+import type { CollectionEntry } from 'astro:content';
+import Layout from '../../components/Layout.astro';
+import PostCard from '../../components/PostCard.astro';
+import { SITE_NAME } from '../../lib/site';
+
+const posts = (await getCollection('blog'))
+  .filter((post) => !post.data.draft)
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+const byYear = new Map<number, CollectionEntry<'blog'>[]>();
+
+for (const post of posts) {
+  const year = post.data.date.getUTCFullYear();
+  const group = byYear.get(year);
+  if (group) group.push(post);
+  else byYear.set(year, [post]);
+}
+---
+
+<Layout title={`归档 — ${SITE_NAME}`} description="按年份浏览已发布的文章。" canonicalPath="/archives/">
+  <main class="content-shell">
+    <section class="page-hero">
+      <h1>归档</h1>
+      {posts.length === 0 && <p class="hero-lede">暂时还没有文章。</p>}
+    </section>
+    {[...byYear].map(([year, group]) => (
+      <section class="section" id={`year-${year}`} aria-label={`${year} 年文章`}>
+        <h2>{year}</h2>
+        <div class="post-list">
+          {group.map((post) => <PostCard post={post} />)}
+        </div>
+      </section>
+    ))}
+  </main>
+</Layout>
+
+<style>
+  section[id] { scroll-margin-top: 5rem; }
+</style>

@@ -1,0 +1,27 @@
+---
+import Layout from '../components/Layout.astro';
+import { SITE_NAME } from '../lib/site';
+
+const links = [
+  { name: 're师傅', url: 'https://sh4d0w.life/' },
+  { name: 'pwn师傅', url: 'https://yuan0x1elegy.love/' },
+  { name: 'Samsara · 博客园', url: 'https://www.cnblogs.com/Samsara013' },
+  { name: 'Samsara · GitHub Pages', url: 'https://samsara-lo.github.io/' },
+  { name: 'pwn✌', url: 'https://4ak5ra.github.io/' },
+  { name: '密码✌', url: 'https://rockfox0.github.io/' },
+  { name: 'yeye', url: 'https://notion-next-yeye.vercel.app/' },
+];
+---
+
+<Layout title={`友情链接 — ${SITE_NAME}`} description="QYQS 博客的友情链接。" canonicalPath="/links/">
+  <main class="content-shell">
+    <section class="page-hero">
+      <h1>友情链接</h1>
+    </section>
+    <ul class="section">
+      {links.map(({ name, url }) => (
+        <li><a href={url}>{name}</a></li>
+      ))}
+    </ul>
+  </main>
+</Layout>

@@ -1,0 +1,33 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../../components/Layout.astro';
+import { getCategoryArchives } from '../../lib/categories';
+import { SITE_NAME } from '../../lib/site';
+
+const categories = getCategoryArchives(await getCollection('blog'));
+---
+
+<Layout title={`分类 — ${SITE_NAME}`} description="按分类浏览文章。" canonicalPath="/categories/">
+  <main class="content-shell">
+    <section class="page-hero">
+      <h1>分类</h1>
+      {categories.length === 0 && <p class="hero-lede">暂时还没有文章分类。</p>}
+    </section>
+    {categories.length > 0 && (
+      <ul class="section">
+        {categories.map(({ slug, name, posts }) => (
+          <li><a class="tag" href={`/categories/${slug}/`}>{name} · {posts.length} 篇</a></li>
+        ))}
+      </ul>
+    )}
+  </main>
+</Layout>
+
+<style>
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    list-style: none;
+  }
+</style>

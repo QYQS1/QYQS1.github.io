@@ -1,0 +1,39 @@
+---
+import { getCollection } from 'astro:content';
+import type { CollectionEntry } from 'astro:content';
+import Layout from '../../components/Layout.astro';
+import PostCard from '../../components/PostCard.astro';
+import { getCategoryArchives } from '../../lib/categories';
+import { SITE_NAME } from '../../lib/site';
+
+export async function getStaticPaths() {
+  return getCategoryArchives(await getCollection('blog')).map(({ slug, name, posts }) => ({
+    params: { category: slug },
+    props: { name, posts },
+  }));
+}
+
+interface Props {
+  name: string;
+  posts: CollectionEntry<'blog'>[];
+}
+
+const { name, posts } = Astro.props;
+---
+
+<Layout
+  title={`${name} — ${SITE_NAME}`}
+  description={`${name}分类下的文章。`}
+  canonicalPath={`/categories/${Astro.params.category}/`}
+>
+  <main class="content-shell">
+    <section class="page-hero">
+      <p class="eyebrow"><a href="/categories/">分类</a></p>
+      <h1>{name}</h1>
+      <p class="hero-lede">共 {posts.length} 篇文章。</p>
+    </section>
+    <section class="section post-list" aria-label="文章">
+      {posts.map((post) => <PostCard post={post} />)}
+    </section>
+  </main>
+</Layout>

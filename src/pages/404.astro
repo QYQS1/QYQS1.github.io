@@ -1,0 +1,69 @@
+---
+import Layout from '../components/Layout.astro';
+import { SITE_NAME } from '../lib/site';
+---
+
+<Layout
+  title={`404 — ${SITE_NAME}`}
+  description="页面未找到。"
+  canonicalPath="/404.html"
+>
+  <main class="content-shell">
+    <div class="page-hero">
+      <p class="eyebrow"><span class="status-dot dot-blue"></span>页面未找到</p>
+      <h1>404</h1>
+      <p class="hero-lede">
+        这个页面可能已移动，或尚未发布。
+      </p>
+      <div class="hero-actions">
+        <a class="button button-primary" href="/">返回首页</a>
+        <a class="button button-secondary" href="/blog/">浏览文章</a>
+      </div>
+    </div>
+  </main>
+</Layout>
+
+<style is:global>
+  .button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.6rem;
+    padding: 0.6rem 1.1rem;
+    border-radius: var(--radius-md);
+    font-family: var(--mono);
+    font-weight: 600;
+    font-size: 0.9rem;
+    border: 1px solid transparent;
+    transition: all 0.12s ease;
+  }
+
+  .button-primary {
+    background: var(--ink);
+    color: var(--bg);
+  }
+
+  .button-primary:hover {
+    background: var(--accent);
+    color: #fff;
+  }
+
+  .button-secondary {
+    background: transparent;
+    border-color: var(--line-strong);
+    color: var(--ink-soft);
+  }
+
+  .button-secondary:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: var(--accent-soft);
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-top: 1.75rem;
+  }
+</style>

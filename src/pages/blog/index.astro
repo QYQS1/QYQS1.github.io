@@ -1,0 +1,37 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../../components/Layout.astro';
+import TypedLede from '../../components/TypedLede.astro';
+import SkillsMarquee from '../../components/SkillsMarquee.astro';
+import PostCard from '../../components/PostCard.astro';
+import { SITE_DESCRIPTION, SITE_NAME } from '../../lib/site';
+
+const posts = (await getCollection('blog'))
+  .filter((post) => !post.data.draft)
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+---
+
+<Layout
+  title={`文章 — ${SITE_NAME}`}
+  description={SITE_DESCRIPTION}
+  canonicalPath="/blog/"
+>
+  <main class="content-shell">
+    <section class="page-hero">
+      <h1 class="visually-hidden">文章</h1>
+      <TypedLede text={SITE_DESCRIPTION} />
+    </section>
+
+    <section class="section" aria-label="文章列表">
+      {posts.length === 0 ? (
+        <p style="color: var(--muted); font-family: var(--mono);">暂时还没有文章。</p>
+      ) : (
+        <div class="post-list">
+          {posts.map((post, index) => <PostCard post={post} latest={index === 0} />)}
+        </div>
+      )}
+    </section>
+
+    <SkillsMarquee />
+  </main>
+</Layout>
